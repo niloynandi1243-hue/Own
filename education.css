@@ -1,0 +1,30 @@
+/* Education: stacked on mobile; sticky intro beside the timeline from 900px. */
+.edu { display: grid; gap: var(--space-4); }
+@media (min-width: 900px) {
+  .edu { grid-template-columns: 0.8fr 1.2fr; gap: var(--space-5); align-items: start; }
+  .edu__intro { position: sticky; top: calc(var(--header-h) + var(--space-3)); }
+}
+
+.timeline { position: relative; padding-left: 2rem; display: grid; gap: var(--space-3); }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+.timeline__item { position: relative; }
+.timeline__item::before {
+  content: ''; position: absolute; left: calc(-2rem + 1px); top: 1.5rem; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+}
+.timeline__item.is-current::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 5px rgba(201, 162, 75, 0.25); }
+
+.timeline__card {
+  padding: var(--space-3); border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.timeline__title { font-size: var(--fs-1); margin-bottom: 0.5rem; }
+.timeline__card .status-pill { margin: 0 0 var(--space-1); }
+.timeline__card p:last-child { margin-bottom: 0; }
+.timeline__facts { margin: var(--space-2) 0 0; display: grid; gap: 0.5rem; }
+.timeline__facts div { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-1); }
+.timeline__facts dt { color: var(--muted); font-weight: 600; }
+.timeline__facts dd { margin: 0; }
+
+.edu__next { margin-top: var(--space-5); }

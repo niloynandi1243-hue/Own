@@ -1,0 +1,57 @@
+/* Veterinary Journey: single readable column, two pillars, one interactive "lens". */
+.vet { display: grid; gap: var(--space-5); }
+.vet__intro { max-width: 68ch; }
+.vet__note { max-width: 68ch; margin-bottom: var(--space-3); }
+
+.pillars { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .pillars { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); } }
+.pillar {
+  padding: var(--space-3); border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border); border-inline-start-width: 4px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.pillar--health { border-inline-start-color: var(--green); }
+.pillar--welfare { border-inline-start-color: var(--gold); }
+.pillar__title { font-size: var(--fs-2); margin-bottom: 0.5rem; }
+.pillar p { margin: 0; }
+
+.lens__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.lens__tab {
+  min-height: 44px; padding: 0.55rem 1.1rem; border-radius: var(--radius-pill);
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+  font: inherit; font-weight: 600; cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.lens__tab:hover { background: var(--border); }
+.lens__tab[aria-selected='true'] { background: var(--accent-fill); color: var(--on-accent-fill); border-color: transparent; }
+
+.lens__panel {
+  margin-top: var(--space-2); padding: var(--space-3); border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lens__panel { animation: vet-swap 0.35s var(--ease); }
+}
+@keyframes vet-swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.lens__title { font-size: var(--fs-2); margin-bottom: 0.5rem; }
+.lens__panel > p { max-width: 68ch; }
+
+.lens__items { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
+@media (min-width: 700px) { .lens__items { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); } }
+.lens__item { padding-inline-start: 1.25rem; position: relative; }
+.lens__item::before {
+  content: ''; position: absolute; inset-inline-start: 0; top: 0.55em;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+}
+.lens__item h4 { font-size: var(--fs-0); font-weight: 700; margin-bottom: 0.25rem; }
+.lens__item p { margin: 0; }
+.lens__source { margin: var(--space-3) 0 0; font-size: 0.9rem; color: var(--muted); }
+
+.record { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
+@media (min-width: 700px) { .record { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); } }
+.record__item .status-pill { margin: 0 0 var(--space-1); }
+.record__item p:last-child, .record__empty p:last-child { margin-bottom: 0; }
+.record__empty { max-width: 68ch; }
+
+.vet__next { margin-top: var(--space-5); }
